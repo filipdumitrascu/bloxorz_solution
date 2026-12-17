@@ -1,4 +1,4 @@
-% 323CA Dumitrascu Filip Teodor
+% Dumitrascu Filip Teodor
 :- dynamic detailed_mode_disabled/0.
 :- dynamic debug_moves/0.
 :- ensure_loaded('files.pl').
@@ -217,7 +217,7 @@ solve(S, Moves) :-
 
 % solve/3
 % solve(+S, +Visited, -Moves)
-solve(S, _, _) :- is_final(S).
+solve(S, _, []) :- is_final(S).
 solve(S, Visited, [Move | Moves]) :-
     move(S, Move, SNext),
     SNext = (_, B),
